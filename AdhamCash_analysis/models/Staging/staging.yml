@@ -1,0 +1,114 @@
+
+version: 2
+
+models:
+  - name: stg__users
+    description: staging the users table 
+    columns:
+      - name: id
+        description: "The primary key for this table"
+        data_tests:
+          - unique
+          - not_null
+      - name: user_type
+        description: Tell us wether the user is a client or merchant
+        data_tests: 
+          - not_null
+          - accepted_values: 
+              arguments:
+                values: ['customer' , 'merchant']
+      - name: full_name
+        description: user's name
+        data_tests:
+          - not_null
+      - name: email
+        description: users'email
+      - name: status
+        description: "The primary key for this table"
+        data_tests:
+          - not_null
+          - accepted_values: 
+              arguments:
+                values: ['active' , 'suspended' , 'closed']
+  - name: stg__merchants
+    description: staging the users table 
+    columns:
+      - name: user_id
+        description: id for this table and refrences 
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg__merchants')
+                field: id
+      - name: legal_business_name
+        description: Tell us wether the user is a client or merchant
+        data_tests: 
+          - not_null
+      - name: merchant_category
+        description: in what category does this merchant sell
+      - name: registeration_number
+        description: users'email
+      - name: created_at
+        description: creation of merchant account 
+        data_tests:
+          - not_null
+  - name: stg__transactions
+    description: staging the wallets table 
+    columns:
+      - name: wallet_id
+        description: "The primary key for this table and unique identifier of wallets"
+        data_tests:
+          - unique
+          - not_null
+      - name: user_id
+        description: refers to user profile owning this wallet
+        data_tests: 
+          - not_null
+          - relationships:
+              arguments: 
+                to: ref('stg__merchants')
+                field: id
+      - name: phone_number
+        description: phone number having this wallet
+        data_tests:
+          - not_null
+          - unique
+      - name: balance
+        description: balance at this wallet
+      - name: currency_code
+        description: currency of this wallet
+        data_tests:
+          - not_null
+  - name: stg__wallets
+    description: staging the wallets table 
+    columns:
+      - name: wallet_id
+        description: "The primary key for this table and unique identifier of wallets"
+        data_tests:
+          - unique
+          - not_null
+      - name: user_id
+        description: refers to user profile owning this wallet
+        data_tests: 
+          - not_null
+          - relationships:
+              arguments: 
+                to: ref('stg__merchants')
+                field: id
+      - name: phone_number
+        description: phone number having this wallet
+        data_tests:
+          - not_null
+          - unique
+      - name: balance
+        description: balance at this wallet
+      - name: currency_code
+        description: currency of this wallet
+        data_tests:
+          - not_null
+
+
+
+  
+      
+            

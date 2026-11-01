@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: AdhamCash
+    schema: public
+    tables:
+      - name: users
+      - name: merchant_profiles
+      - name: wallets
+      - name: transactions
+      - name: ledger_accounts
+      - name: ledger_journals
+      - name: ledger_entries
+    
